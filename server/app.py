@@ -37,9 +37,12 @@ except Exception as e:  # pragma: no cover
 
 try:
     from ..models import InventoryAction, InventoryObservation
-    from .inventory_management_env_environment import InventoryManagementEnv
-except ModuleNotFoundError:
+except (ImportError, SystemError):
     from models import InventoryAction, InventoryObservation
+
+try:
+    from .inventory_management_env_environment import InventoryManagementEnv
+except (ImportError, SystemError):
     from server.inventory_management_env_environment import InventoryManagementEnv
 
 
